@@ -2,6 +2,17 @@
 
 Minimal reproduction for Renovate: the "Compare Source" link ignores chart-prefixed tags when the package name includes a registry host.
 
+## Verification results
+
+Both pull requests were created by self-hosted Renovate runs on this repository, each starting with an empty cache.
+
+| Renovate version | Pull request | Compare links |
+| --- | --- | --- |
+| `main` at [`6b01abe61d`](https://github.com/renovatebot/renovate/commit/6b01abe61d) | [#1](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/1) | Wrong: `v0.9.1...v0.9.2`, `v0.9.2...v0.9.3` |
+| The same commit with the fix | [#2](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/2) | Correct: `gha-runner-scale-set-0.9.1...gha-runner-scale-set-0.9.2`, `gha-runner-scale-set-0.9.2...gha-runner-scale-set-0.9.3` |
+
+The same setup on the hosted app: [RenoTooth/renovate-argocd-oci-compare-link](https://github.com/RenoTooth/renovate-argocd-oci-compare-link).
+
 ## Setup
 
 [`application.yaml`](application.yaml) is an Argo CD `Application` that uses an OCI Helm chart.
@@ -18,15 +29,6 @@ In the update PR from `0.9.1` to `0.9.3`, the release notes come from the correc
 
 - <https://github.com/actions/actions-runner-controller/compare/v0.9.1...v0.9.2>
 - <https://github.com/actions/actions-runner-controller/compare/v0.9.2...v0.9.3>
-
-See [pull request #1](https://github.com/RenoTooth/renovate-argocd-oci-compare-link/pull/1).
-
-### Some links may look correct
-
-On the hosted app, a run can show a mix of wrong and correct links.
-Renovate caches each compare link for 55 minutes by source URL, `packageName` and version pair, without `depName`.
-The likely cause of the mix is that another repository cached the link for the same chart with a short `depName`, for example through the `helmv3` manager.
-With an empty cache, both links are wrong.
 
 ## Expected behavior
 
