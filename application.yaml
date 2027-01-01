@@ -6,4 +6,4 @@ spec:
   source:
     repoURL: ghcr.io/actions/actions-runner-controller-charts
     chart: gha-runner-scale-set
-    targetRevision: 0.9.1
+    targetRevision: 0.9.3
