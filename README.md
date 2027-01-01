@@ -4,12 +4,15 @@ Minimal reproduction for Renovate: the "Compare Source" link ignores chart-prefi
 
 ## Verification results
 
-Both pull requests were created by self-hosted Renovate runs on this repository, each starting with an empty cache.
+All pull requests were created by self-hosted Renovate runs on this repository, each starting with an empty cache.
 
 | Renovate version | Pull request | Compare links |
 | --- | --- | --- |
 | `main` at [`6b01abe61d`](https://github.com/renovatebot/renovate/commit/6b01abe61d) | [#1](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/1) | Wrong: `v0.9.1...v0.9.2`, `v0.9.2...v0.9.3` |
-| The same commit with the fix | [#2](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/2) | Correct: `gha-runner-scale-set-0.9.1...gha-runner-scale-set-0.9.2`, `gha-runner-scale-set-0.9.2...gha-runner-scale-set-0.9.3` |
+| The same commit with the first commit of [renovatebot/renovate#49373](https://github.com/renovatebot/renovate/pull/49373) | [#2](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/2) | Correct: `gha-runner-scale-set-0.9.1...gha-runner-scale-set-0.9.2`, `gha-runner-scale-set-0.9.2...gha-runner-scale-set-0.9.3` |
+| The same pull request at [`97c3ba0b3c`](https://github.com/renovatebot/renovate/commit/97c3ba0b3c) (both commits) | [#3](https://github.com/RenoToothLab/renovate-argocd-oci-compare-link/pull/3) | Correct: `gha-runner-scale-set-0.9.1...gha-runner-scale-set-0.9.2`, `gha-runner-scale-set-0.9.2...gha-runner-scale-set-0.9.3` |
+
+The second commit fixes two cases that need other tags than this source repository has, so those are covered by unit tests only.
 
 The same setup on the hosted app: [RenoTooth/renovate-argocd-oci-compare-link](https://github.com/RenoTooth/renovate-argocd-oci-compare-link).
 
